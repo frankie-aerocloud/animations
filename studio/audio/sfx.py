@@ -520,3 +520,115 @@ def surf(duration: float = 6.0) -> list[float]:
 
 
 SOUNDS.update({"powerdown": powerdown, "machinery": machinery, "surf": surf})
+
+
+def klaxon(duration: float = 2.4) -> list[float]:
+    """Base-wide alert: rising 'whoop' sweeps, like a military klaxon."""
+    n = int(duration * RATE)
+    out, phase = [], 0.0
+    for i in range(n):
+        t = i / RATE
+        cycle = t % 0.8
+        freq = 380.0 * 2.4 ** min(1.0, cycle / 0.65)
+        phase += math.tau * freq / RATE
+        gate = min(1.0, cycle / 0.02, max(0.0, (0.65 - cycle) / 0.02))
+        tone = sum(math.sin(phase * k) / k for k in range(1, 6))
+        out.append(math.tanh(tone * 1.4) * gate * 0.55)
+    return out
+
+
+def gunfire(duration: float = 3.0) -> list[float]:
+    """Rifle fire from a defensive line: short bursts from three shooters, each crack slapping back
+    off the buildings."""
+    n = int(duration * RATE)
+    rng = random.Random(41)
+    tail = int(0.25 * RATE)
+    noise = _noise(tail, 42)
+    body = _lowpass(noise, lambda t: 0.08)
+    shots = []
+    for level in (1.0, 0.6, 0.4):
+        t = rng.uniform(0.0, 0.4)
+        while t < duration - 0.3:
+            for _ in range(rng.randint(3, 5)):
+                shots.append((t, level * rng.uniform(0.8, 1.0)))
+                t += rng.uniform(0.075, 0.095)
+            t += rng.uniform(0.35, 0.9)
+    out = [0.0] * n
+    echo = int(0.11 * RATE)
+    for at, level in shots:
+        start = int(at * RATE)
+        for j in range(min(tail, n - start)):
+            u = j / RATE
+            out[start + j] += (noise[j] * math.exp(-u / 0.004) + body[j] * 3.0 * math.exp(-u / 0.05) + math.sin(math.tau * 70.0 * u) * math.exp(-u / 0.06)) * level
+            if start + j + echo < n:
+                out[start + j + echo] += body[j] * 0.42 * math.exp(-u / 0.08) * level
+    return [math.tanh(s * 0.9) for s in out]
+
+
+def _call(n: int, start: float, length: float, top: float, bottom: float, seed: int) -> list[float]:
+    out = [0.0] * n
+    noise = _noise(int(length * RATE), seed)
+    phase = 0.0
+    for j in range(min(int(length * RATE), n - int(start * RATE))):
+        t = j / RATE
+        p = t / length
+        freq = top * (bottom / top) ** p + 40.0 * math.sin(math.tau * 23.0 * t) + 150.0 * math.sin(math.tau * 95.0 * t)
+        phase += math.tau * freq / RATE
+        tone = math.sin(phase) + 0.5 * math.sin(2 * phase) + 0.25 * math.sin(3 * phase)
+        env = min(1.0, t / 0.03) * (1.0 - p) ** 0.8
+        out[int(start * RATE) + j] = tone * (1.0 + 0.35 * noise[j]) * env
+    return out
+
+
+def screech(duration: float = 2.2) -> list[float]:
+    """Raptor call: a rasping, falling shriek, then a second, shorter one."""
+    n = int(duration * RATE)
+    first, second = _call(n, 0.05, 0.85, 1700.0, 650.0, 52), _call(n, 1.15, 0.6, 1400.0, 800.0, 53)
+    mix = [a + b * 0.8 for a, b in zip(first, second, strict=False)]
+    bright = [a + b * 0.7 for a, b in zip(_bandpass(mix, 1800.0, 1.5), _bandpass(mix, 3500.0, 2.0), strict=False)]
+    return [math.tanh((b * 2.0 + m * 0.3) * 1.5) for b, m in zip(bright, mix, strict=False)]
+
+
+def metal(duration: float = 3.0) -> list[float]:
+    """Metal giving way: a groaning creak, then a crash with an inharmonic ring and rattling debris."""
+    n = int(duration * RATE)
+    rng = random.Random(71)
+    noise = _noise(n, 72)
+    crash = _lowpass(noise, lambda t: 0.25)
+    out = []
+    phase = 0.0
+    hit = 0.9
+    for i in range(n):
+        t = i / RATE
+        creak = 0.0
+        if t < hit:
+            phase += math.tau * (140.0 - 40.0 * t) / RATE
+            stick = (t * 22.0) % 1.0  # stick-slip judder
+            creak = (math.sin(phase) + 0.6 * math.sin(2.7 * phase)) * (1.0 - stick) * 0.5 * min(1.0, t / 0.2)
+        ring = 0.0
+        if t >= hit:
+            u = t - hit
+            ring = sum(a * math.sin(math.tau * f * u) * math.exp(-u / d) for f, a, d in ((220.0, 0.6, 0.9), (593.0, 0.4, 0.6), (1130.0, 0.3, 0.4), (1750.0, 0.2, 0.3)))
+            ring += crash[i] * 4.0 * math.exp(-u / 0.25)
+            if rng.random() < 0.004 * math.exp(-u / 0.8):
+                ring += rng.uniform(-1.0, 1.0)
+        out.append(math.tanh((creak + ring) * 1.2))
+    return out
+
+
+def ping(duration: float = 2.0) -> list[float]:
+    """Radar return: a clean sonar-like ping with a soft echo, once per sweep."""
+    n = int(duration * RATE)
+    out = []
+    for i in range(n):
+        t = i / RATE
+        value = 0.0
+        for start, level in ((0.0, 1.0), (0.45, 0.25), (1.0, 0.8), (1.45, 0.2)):
+            u = t - start
+            if u >= 0.0:
+                value += math.sin(math.tau * 1150.0 * u) * math.exp(-u / 0.12) * level
+        out.append(value * 0.6)
+    return out
+
+
+SOUNDS.update({"klaxon": klaxon, "gunfire": gunfire, "screech": screech, "metal": metal, "ping": ping})
