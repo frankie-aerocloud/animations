@@ -7,6 +7,7 @@ LONDON = "studio.blender.environments_london"
 LA = "studio.blender.environments_la"
 PLASTIC = "studio.blender.environments_plastic"
 FASTFOOD = "studio.blender.environments_fastfood"
+RAPTOR = "studio.blender.environments_raptor"
 # environment type -> module that builds it; the Blender entry point imports only that module,
 # so a scene's recorded code dependencies never include other productions' environments
 ENVIRONMENTS = {
@@ -61,6 +62,9 @@ ENVIRONMENTS = {
     "tv_studio": FASTFOOD,
     "main_street": FASTFOOD,
     "town_aerial": FASTFOOD,
+    "raptor_base": RAPTOR,
+    "raptor_interior": RAPTOR,
+    "raptor_desert": RAPTOR,
 }
 SHOTS = (
     "aerial_establish",

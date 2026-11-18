@@ -1,0 +1,671 @@
+# Operation Raptor: The Day The Base Fell. A hypothetical 24 hours: one million velociraptors converge
+# on a classified US military installation in the Nevada desert. The base, units and markings are
+# generic. Coordinates: metres in each environment (studio/blender/environments_raptor.py). The base
+# is centred on the origin; the raptors come from the desert to the north (+Y); the main gate is on
+# the north fence at (0, 260) and the command bunker at (0, -20). The HUD is a 24-hour clock.
+
+scenes:
+  - id: a01_base
+    duration: 5.95
+    environment: {type: raptor_base, night: true, focus: [0, 200]}
+    lighting: night_emergency
+    lighting_overrides: {sun: 0.5, elevation: 35, azimuth: 60, colour: [0.55, 0.65, 1.0], zenith: [0.01, 0.015, 0.05], horizon: [0.05, 0.05, 0.1], ambient: 0.35, fog: 0.0004, fog_colour: [0.1, 0.1, 0.16], exposure: 1.2}
+    camera: {shot: aerial_establish, from: [430, -520, 230], to: [370, -455, 200], look: [0, 40, 0], look_to: [0, 60, 0], lens: 28, fstop: 8}
+    captions:
+      - {kind: title, text: OPERATION RAPTOR, sub: The day the base fell, at: 0.2, until: 2.2}
+      - {kind: chapter, text: '04:00 AM', sub: Something in the desert, at: 2.4, until: 5.4}
+    hud: {hours: 4.0, hours_end: 4.03, show_at: 2.4, sub: 'STATUS: ROUTINE'}
+    sfx: [{sound: swell, at: 0.1, gain_db: -8}, {sound: gust, at: 2.0, gain_db: -20}]
+    music: {intensity: 0.2, wind: 0.25}
+    transition: {type: cut, duration: 0.0}
+
+  - id: a02_shift
+    duration: 2.7
+    environment: {type: raptor_interior, kind: command, wall: [map, thermal, feed], counts: [[0, '1,240']], light_energy: 110, blips_at: 0.0}
+    lighting: interior_day
+    lighting_overrides: {sun: 0.0, elevation: 40, azimuth: 0, colour: [1.0, 1.0, 1.0], zenith: [0.01, 0.01, 0.02], horizon: [0.02, 0.02, 0.02], ambient: 0.05, fog: 0.0, exposure: -0.4}
+    camera: {shot: push_in, from: [-3.6, -6.4, 1.8], to: [-3.1, -5.7, 1.76], look: [-0.5, 8.8, 2.0], look_to: [-0.5, 8.8, 2.0], lens: 24, fstop: 3.5}
+    hud: {hours: 4.03, hours_end: 4.06, sub: 'THERMAL: CONTACTS'}
+    sfx: [{sound: radio, at: 0.3, gain_db: -14}, {sound: tick, at: 1.4, gain_db: -16}]
+    music: {intensity: 0.25}
+    transition: {type: cut, duration: 0.0}
+
+  - id: a03_feed
+    duration: 2.19
+    environment: {type: raptor_desert, night: true, thermal: true, hordes: [{count: 900, centre: [0, 700], extent: [1100, 140], path: [[0, 720], [0, 660]], speed: 2.5, groups: 10}], raptors: [{count: 8, area: [40, 420, 120, 20], action: walk, to: [30, 390], stagger: 1.0}]}
+    lighting: night_emergency
+    lighting_overrides: {sun: 0.5, elevation: 35, azimuth: 60, colour: [0.55, 0.65, 1.0], zenith: [0.01, 0.015, 0.05], horizon: [0.05, 0.05, 0.1], ambient: 0.35, fog: 0.0, fog_colour: [0.1, 0.1, 0.16], exposure: 0.0}
+    camera: {shot: static, from: [0, 250, 8], look: [10, 650, 3], look_to: [10, 650, 3], lens: 85, fstop: 8}
+    captions:
+      - {text: THERMAL CAMERA • NORTH SECTOR, at: 0.2, until: 2.0}
+    hud: {hours: 4.06, hours_end: 4.1, sub: 'THERMAL: CONTACTS'}
+    sfx: [{sound: rumble, at: 0.0, gain_db: -16}]
+    music: {intensity: 0.3}
+    transition: {type: cut, duration: 0.0}
+
+  - id: a04_numbers
+    duration: 5.17
+    environment: {type: raptor_interior, kind: command, wall: [map, count, radar], counts: [[0, '1,240'], [1.72, '10,000'], [2.68, '100,000'], [3.77, '500,000']], light_energy: 110, blips_at: 0.52, officers: [[4.6, 6.2, 200.0, look_around, 0.3]]}
+    lighting: interior_day
+    lighting_overrides: {sun: 0.0, elevation: 40, azimuth: 0, colour: [1.0, 1.0, 1.0], zenith: [0.01, 0.01, 0.02], horizon: [0.02, 0.02, 0.02], ambient: 0.05, fog: 0.0, exposure: -0.4}
+    camera: {shot: push_in, from: [0.3, 1.8, 2.05], to: [0.25, 3.4, 2.1], look: [0.0, 8.85, 2.25], look_to: [0.0, 8.85, 2.25], lens: 32, fstop: 3.5}
+    hud: {hours: 4.1, hours_end: 4.3, sub: 'CONTACTS: CLIMBING'}
+    sfx: [{sound: ping, at: 0.2, gain_db: -12}, {sound: tick, at: 1.72, gain_db: -8}, {sound: tick, at: 2.68, gain_db: -8}, {sound: tick, at: 3.77, gain_db: -8}]
+    music: {intensity: 0.38}
+    transition: {type: cut, duration: 0.0}
+
+  - id: a05_confirm
+    duration: 3.87
+    environment: {type: raptor_interior, kind: command, wall: [map, count, thermal], counts: [[0, '500,000']], light_energy: 110, officers: [[0.0, 6.6, 180.0, look_around, 0.2], [2.2, 6.0, 200.0, point, 1.4]]}
+    lighting: interior_day
+    lighting_overrides: {sun: 0.0, elevation: 40, azimuth: 0, colour: [1.0, 1.0, 1.0], zenith: [0.01, 0.01, 0.02], horizon: [0.02, 0.02, 0.02], ambient: 0.05, fog: 0.0, exposure: -0.4}
+    camera: {shot: push_in, from: [6.2, 2.4, 1.75], to: [5.8, 2.8, 1.74], look: [0.6, 6.6, 1.55], look_to: [0.6, 6.6, 1.55], lens: 30, fstop: 3.5}
+    hud: {hours: 4.5, hours_end: 4.52, sub: 'THREAT: CONFIRMED'}
+    sfx: [{sound: radio, at: 0.2, gain_db: -10}, {sound: riser, at: 1.4, gain_db: -12}]
+    music: {intensity: 0.42}
+    transition: {type: cut, duration: 0.0}
+
+  - id: a06_million
+    duration: 2.74
+    environment: {type: raptor_base, night: true, thermal: true, focus: [0, 230], hordes: [{count: 3000, centre: [-500, 700], extent: [700, 260], path: [[-500, 720], [-480, 640]], speed: 4, groups: 12}, {count: 3000, centre: [300, 760], extent: [800, 300], path: [[300, 780], [280, 700]], speed: 4, groups: 12}, {count: 2400, centre: [0, 480], extent: [900, 140], path: [[0, 520], [0, 430]], speed: 5, groups: 10}, {count: 2400, centre: [0, 1050], extent: [1600, 260], path: [[0, 1060], [0, 1000]], speed: 4, groups: 10}]}
+    lighting: night_emergency
+    lighting_overrides: {sun: 0.5, elevation: 35, azimuth: 60, colour: [0.55, 0.65, 1.0], zenith: [0.01, 0.015, 0.05], horizon: [0.05, 0.05, 0.1], ambient: 0.35, fog: 0.0, fog_colour: [0.1, 0.1, 0.16], exposure: 0.0}
+    camera: {shot: push_in, from: [0, 150, 55], to: [0, 170, 60], look: [0, 700, 0], look_to: [0, 700, 0], lens: 24, fstop: 8}
+    captions:
+      - {kind: title, text: ONE MILLION VELOCIRAPTORS, at: 0.35, until: 2.6}
+    hud: {hours: 4.52, hours_end: 4.55, sub: 'THREAT: CONFIRMED'}
+    sfx: [{sound: impact, at: 0.35, gain_db: 0}, {sound: screech, at: 0.8, gain_db: -6}, {sound: rumble, at: 0.4, gain_db: -8}]
+    music: {intensity: 0.6}
+    transition: {type: cut, duration: 0.0}
+
+  - id: a07_alert
+    duration: 2.5
+    environment: {type: raptor_base, night: true, focus: [0, 120], alert_at: 0.0, beacons: [[-7.5, 26, 4.2], [7.5, 48, 4.2], [-7.5, 80, 4.2], [-14, 264.2, 11.7], [14, 264.2, 11.7]], bunker_lit: true, rotors: true, soldiers: [{line: [[-9, 12], [9, 12]], count: 10, face: 0, action: run, to: [0, 140], speed: 3.6, stagger: 0.9, jitter: 5}], convoy: {path: [[-3.0, 34], [-3.0, 250]], count: 2, speed: 9, lit: true}}
+    lighting: night_emergency
+    lighting_overrides: {sun: 0.5, elevation: 35, azimuth: 60, colour: [0.55, 0.65, 1.0], zenith: [0.01, 0.015, 0.05], horizon: [0.05, 0.05, 0.1], ambient: 0.35, fog: 0.0004, fog_colour: [0.1, 0.1, 0.16], exposure: 1.2}
+    camera: {shot: static, from: [6.5, 1.0, 2.3], look: [0, 120, 2.2], look_to: [0, 120, 2.2], lens: 26, fstop: 5.6}
+    captions:
+      - {kind: alert, text: MAXIMUM ALERT, sub: ALL UNITS TO DEFENSIVE POSITIONS, at: 0.15, until: 2.4}
+    hud: {hours: 4.55, hours_end: 4.58, sub: MAXIMUM ALERT}
+    sfx: [{sound: klaxon, at: 0.0, gain_db: -6}, {sound: helicopter, at: 0.6, gain_db: -18}]
+    music: {intensity: 0.55}
+    transition: {type: cut, duration: 0.0}
+
+  - id: a08_never
+    duration: 2.9
+    environment: {type: raptor_base, night: true, focus: [-90, 250], flood_energy: 110000, soldiers: [{spots: [[-90.4, 246.5, 0], [-87.4, 246.6, 6]], action: ready}], eyes: {area: [-90, 345, 220, 50], count: 200, strength: 30.0, size: 0.45}}
+    lighting: night_emergency
+    lighting_overrides: {sun: 0.5, elevation: 35, azimuth: 60, colour: [0.55, 0.65, 1.0], zenith: [0.01, 0.015, 0.05], horizon: [0.05, 0.05, 0.1], ambient: 0.35, fog: 0.0004, fog_colour: [0.1, 0.1, 0.16], exposure: 1.2}
+    camera: {shot: push_in, from: [-90.9, 243.9, 1.85], to: [-90.8, 244.3, 1.85], look: [-88.5, 340, 1.4], look_to: [-88.5, 340, 1.4], lens: 28, fstop: 4, focus: [-90.4, 246.6, 1.6]}
+    hud: {hours: 4.58, hours_end: 4.62, sub: MAXIMUM ALERT}
+    sfx: [{sound: gust, at: 0.0, gain_db: -16}, {sound: screech, at: 1.8, gain_db: -18}]
+    music: {intensity: 0.45, wind: 0.3}
+    transition: {type: dissolve, duration: 0.5}
+
+  - id: b01_perimeter
+    duration: 2.9
+    environment: {type: raptor_base, night: true, flood_energy: 320000, focus: [40, 250], soldiers: [{line: [[24, 246.6], [80, 246.6]], count: 10, face: 0, action: aim}], raptors: [{count: 24, area: [42, 322, 50, 24], action: run, to: [42, 268], stagger: 1.6, speed: 10}], hordes: [{count: 2400, centre: [0, 560], extent: [700, 160], path: [[0, 560], [0, 400]], speed: 9, dust: true, eyes: false}]}
+    lighting: golden_hour
+    lighting_overrides: {sun: 0.15, elevation: 2, azimuth: 85, colour: [0.7, 0.62, 0.85], zenith: [0.02, 0.03, 0.1], horizon: [0.55, 0.32, 0.3], ambient: 0.18, fog: 0.0004, fog_colour: [0.3, 0.24, 0.3], exposure: 1.0}
+    camera: {shot: push_in, from: [38, 252, 2.0], to: [38, 253, 2.0], look: [42, 320, 1.4], look_to: [42, 320, 1.4], lens: 35, fstop: 5.6}
+    captions:
+      - {kind: chapter, text: '06:00 AM', sub: The first wave, at: 0.1, until: 2.2}
+    hud: {hours: 6.0, hours_end: 6.03, sub: 'PERIMETER: HOLDING'}
+    sfx: [{sound: rumble, at: 0.0, gain_db: -6}, {sound: screech, at: 1.4, gain_db: -12}]
+    music: {intensity: 0.55, wind: 0.2}
+    transition: {type: cut, duration: 0.0}
+
+  - id: b02_floodlights
+    duration: 4.33
+    environment: {type: raptor_base, night: true, flood_energy: 320000, focus: [-160, 270], raptors: [{count: 40, area: [-160, 318, 90, 30], action: run, to: [-160, 268], stagger: 2.5, speed: 10}], hordes: [{count: 2600, centre: [-150, 440], extent: [460, 130], path: [[-150, 450], [-150, 320]], speed: 9, dust: true, eyes: false}, {count: 2000, centre: [150, 520], extent: [500, 160], path: [[150, 540], [140, 380]], speed: 9, eyes: false}]}
+    lighting: golden_hour
+    lighting_overrides: {sun: 0.15, elevation: 2, azimuth: 85, colour: [0.7, 0.62, 0.85], zenith: [0.02, 0.03, 0.1], horizon: [0.55, 0.32, 0.3], ambient: 0.18, fog: 0.0004, fog_colour: [0.3, 0.24, 0.3], exposure: 1.0}
+    camera: {shot: push_in, from: [-170, 266.5, 14.0], to: [-170, 267.2, 13.6], look: [-160, 302, 0], look_to: [-160, 302, 0], lens: 30, fstop: 8}
+    hud: {hours: 6.03, hours_end: 6.06, sub: 'PERIMETER: HOLDING'}
+    sfx: [{sound: rumble, at: 0.0, gain_db: -4}, {sound: screech, at: 2.0, gain_db: -10}]
+    music: {intensity: 0.6}
+    transition: {type: cut, duration: 0.0}
+
+  - id: b03_fire
+    duration: 1.9
+    environment: {type: raptor_base, night: true, flood_energy: 320000, focus: [-40, 250], soldiers: [{line: [[-62, 246.6], [-26, 246.6]], count: 9, face: 0, action: fire, start: 0.1}], raptors: [{count: 16, area: [-40, 300, 60, 20], action: run, to: [-40, 272], fall: 0.7, stagger: 1.2}]}
+    lighting: golden_hour
+    lighting_overrides: {sun: 0.15, elevation: 2, azimuth: 85, colour: [0.7, 0.62, 0.85], zenith: [0.02, 0.03, 0.1], horizon: [0.55, 0.32, 0.3], ambient: 0.18, fog: 0.0004, fog_colour: [0.3, 0.24, 0.3], exposure: 1.0}
+    camera: {shot: static, from: [-64, 243.0, 1.7], look: [-40, 252, 1.6], look_to: [-40, 252, 1.6], lens: 34, fstop: 4}
+    hud: {hours: 6.06, hours_end: 6.08, sub: 'PERIMETER: HOLDING'}
+    sfx: [{sound: gunfire, at: 0.0, gain_db: 0}, {sound: gunfire, at: 1.0, gain_db: -3}]
+    music: {intensity: 0.65}
+    transition: {type: cut, duration: 0.0}
+
+  - id: b04_falls
+    duration: 2.94
+    environment: {type: raptor_base, night: true, flood_energy: 320000, focus: [40, 260], raptors: [{count: 26, area: [32, 308, 50, 20], action: run, to: [32, 266], fall: 0.7, stagger: 1.5, speed: 11}], hordes: [{count: 3000, centre: [0, 540], extent: [800, 180], path: [[0, 570], [0, 400]], speed: 10, dust: true, eyes: false}]}
+    lighting: golden_hour
+    lighting_overrides: {sun: 0.15, elevation: 2, azimuth: 85, colour: [0.7, 0.62, 0.85], zenith: [0.02, 0.03, 0.1], horizon: [0.55, 0.32, 0.3], ambient: 0.18, fog: 0.0004, fog_colour: [0.3, 0.24, 0.3], exposure: 1.0}
+    camera: {shot: static, from: [30, 256, 1.0], look: [32, 300, 1.2], look_to: [32, 300, 1.2], lens: 30, fstop: 5.6}
+    hud: {hours: 6.08, hours_end: 6.11, sub: 'PERIMETER: HOLDING'}
+    sfx: [{sound: gunfire, at: 0.0, gain_db: -6}, {sound: gunfire, at: 1.6, gain_db: -6}, {sound: screech, at: 0.5, gain_db: -10}]
+    music: {intensity: 0.7}
+    transition: {type: cut, duration: 0.0}
+
+  - id: b05_holds
+    duration: 2.25
+    environment: {type: raptor_base, night: true, flood_energy: 320000, focus: [100, 260], soldiers: [{line: [[60, 246.6], [140, 246.6]], count: 12, face: 0, action: aim}], raptors: [{count: 30, area: [110, 284, 170, 12], action: prowl, to: [300, 284], stagger: 1.5, jitter: 6}], hordes: [{count: 1800, centre: [100, 430], extent: [420, 110], facing: 180, groups: 8, eyes: false}]}
+    lighting: golden_hour
+    lighting_overrides: {sun: 0.15, elevation: 2, azimuth: 85, colour: [0.7, 0.62, 0.85], zenith: [0.02, 0.03, 0.1], horizon: [0.55, 0.32, 0.3], ambient: 0.18, fog: 0.0004, fog_colour: [0.3, 0.24, 0.3], exposure: 1.0}
+    camera: {shot: push_in, from: [160, 222, 24], to: [152, 226, 22], look: [95, 286, 0], look_to: [95, 286, 0], lens: 30, fstop: 8}
+    hud: {hours: 6.11, hours_end: 6.13, sub: 'PERIMETER: HOLDING'}
+    sfx: [{sound: gunfire, at: 0.2, gain_db: -14}]
+    music: {intensity: 0.6}
+    transition: {type: cut, duration: 0.0}
+
+  - id: b06_gate
+    duration: 2.5
+    environment: {type: raptor_base, night: true, flood_energy: 320000, focus: [0, 260], gate: {fall_at: 1.25}, raptors: [{count: 16, area: [0, 271, 14, 5], action: idle, face: 180, screech_chance: 0.4}, {count: 18, area: [0, 282, 14, 8], action: run, to: [0, 247], start: 1.35, stagger: 0.9, speed: 10}]}
+    lighting: golden_hour
+    lighting_overrides: {sun: 0.15, elevation: 2, azimuth: 85, colour: [0.7, 0.62, 0.85], zenith: [0.02, 0.03, 0.1], horizon: [0.55, 0.32, 0.3], ambient: 0.18, fog: 0.0004, fog_colour: [0.3, 0.24, 0.3], exposure: 1.0}
+    camera: {shot: static, from: [0.5, 235, 2.3], look: [0, 268, 2.0], look_to: [0, 268, 2.0], lens: 30, fstop: 5.6}
+    hud: {hours: 6.13, hours_end: 6.16, sub: 'GATE 1: BREACHED'}
+    sfx: [{sound: screech, at: 0.3, gain_db: -6}, {sound: metal, at: 0.5, gain_db: -2}, {sound: impact, at: 1.3, gain_db: -4}]
+    music: {intensity: 0.75}
+    transition: {type: cut, duration: 0.0}
+
+  - id: b07_depot
+    duration: 2.67
+    environment: {type: raptor_base, dawn: true, focus: [-130, 172], raptors: [{count: 28, area: [-55, 134, 24, 10], action: run, to: [-180, 136], stagger: 1.8, speed: 10}], leaps: [{at: [-100, 141], target: [-114, 148, 3.2], start: 1.0}]}
+    lighting: golden_hour
+    lighting_overrides: {sun: 2.6, elevation: 6, azimuth: 85, colour: [1.0, 0.62, 0.36], zenith: [0.1, 0.2, 0.45], horizon: [0.98, 0.62, 0.4], ambient: 0.45, fog: 0.0005, fog_colour: [0.8, 0.62, 0.5], exposure: 0.1}
+    camera: {shot: push_in, from: [-70, 116, 5.0], to: [-71, 117, 4.7], look: [-118, 160, 1.0], look_to: [-118, 160, 1.0], lens: 26, fstop: 6}
+    hud: {hours: 6.16, hours_end: 6.19, sub: 'DEPOT: OVERRUN'}
+    sfx: [{sound: screech, at: 0.6, gain_db: -6}, {sound: thud, at: 1.7, gain_db: -8}]
+    music: {intensity: 0.75}
+    transition: {type: cut, duration: 0.0}
+
+  - id: b08_withdraw
+    duration: 2.9
+    environment: {type: raptor_base, dawn: true, focus: [0, 230], soldiers: [{line: [[-30, 226], [4, 226]], count: 12, face: 180, action: run, to: [-10, 150], speed: 3.8, stagger: 0.6, jitter: 4}], raptors: [{count: 14, area: [0, 280, 14, 14], action: run, to: [-30, 252], stagger: 2.0, start: 0.6}]}
+    lighting: golden_hour
+    lighting_overrides: {sun: 2.6, elevation: 6, azimuth: 85, colour: [1.0, 0.62, 0.36], zenith: [0.1, 0.2, 0.45], horizon: [0.98, 0.62, 0.4], ambient: 0.45, fog: 0.0005, fog_colour: [0.8, 0.62, 0.5], exposure: 0.1}
+    camera: {shot: static, from: [16, 204, 2.0], look: [-6, 236, 1.5], look_to: [-6, 236, 1.5], lens: 28, fstop: 5.6}
+    hud: {hours: 6.19, hours_end: 6.22, sub: 'ORDER: FALL BACK'}
+    sfx: [{sound: radio, at: 0.15, gain_db: -8}, {sound: gunfire, at: 0.4, gain_db: -14}]
+    music: {intensity: 0.7}
+    transition: {type: cut, duration: 0.0}
+
+  - id: b09_inside
+    duration: 2.57
+    environment: {type: raptor_base, dawn: true, focus: [0, 0], bunker_lit: true, soldiers: [{line: [[-5, 16], [5, 16]], count: 8, face: 180, action: run, to: [0, -7], speed: 4.0, stagger: 1.0}]}
+    lighting: golden_hour
+    lighting_overrides: {sun: 2.6, elevation: 6, azimuth: 85, colour: [1.0, 0.62, 0.36], zenith: [0.1, 0.2, 0.45], horizon: [0.98, 0.62, 0.4], ambient: 0.45, fog: 0.0005, fog_colour: [0.8, 0.62, 0.5], exposure: 0.1}
+    camera: {shot: static, from: [11, 22, 2.0], look: [0, -4, 2.2], look_to: [0, -4, 2.2], lens: 26, fstop: 5.6}
+    hud: {hours: 6.22, hours_end: 6.25, sub: 'ORDER: FALL BACK'}
+    sfx: [{sound: thud, at: 2.2, gain_db: -6}]
+    music: {intensity: 0.7}
+    transition: {type: cut, duration: 0.0}
+
+  - id: b10_attack
+    duration: 2.48
+    environment: {type: raptor_base, dawn: true, focus: [0, 200], gate: fallen, smoke: 2, fires: 1, hordes: [{count: 1600, centre: [0, 330], extent: [200, 120], path: [[0, 345], [0, 200]], speed: 8}, {count: 1300, centre: [-130, 200], extent: [180, 90], path: [[-60, 232], [-150, 175]], speed: 7}, {count: 2400, centre: [0, 520], extent: [700, 200], path: [[0, 560], [0, 420]], speed: 8}]}
+    lighting: golden_hour
+    lighting_overrides: {sun: 2.6, elevation: 6, azimuth: 85, colour: [1.0, 0.62, 0.36], zenith: [0.1, 0.2, 0.45], horizon: [0.98, 0.62, 0.4], ambient: 0.45, fog: 0.0005, fog_colour: [0.8, 0.62, 0.5], exposure: 0.1}
+    camera: {shot: push_in, from: [-270, 60, 120], to: [-252, 70, 112], look: [-20, 220, 0], look_to: [-20, 220, 0], lens: 28, fstop: 8}
+    captions:
+      - {kind: alert, text: BASE UNDER ATTACK, sub: PERIMETER LOST, at: 0.15, until: 2.3}
+    hud: {hours: 6.25, hours_end: 6.28, sub: 'BASE: UNDER ATTACK'}
+    sfx: [{sound: klaxon, at: 0.0, gain_db: -10}]
+    music: {intensity: 0.8}
+    transition: {type: dissolve, duration: 0.4}
+
+  - id: c01_overrun
+    duration: 4.47
+    environment: {type: raptor_base, damage: 1, focus: [0, 60], abandoned: 8, hordes: [{count: 1500, centre: [0, 180], extent: [120, 160], path: [[0, 230], [0, 120]], speed: 6}, {count: 1300, centre: [-150, 115], extent: [200, 60], path: [[-60, 115], [-220, 115]], speed: 6}, {count: 1200, centre: [150, -60], extent: [220, 60], path: [[60, -60], [230, -60]], speed: 6}], rings: [{centre: [0, -20], radius: 36, count: 260}, {centre: [185, 80], radius: 40, count: 240}]}
+    lighting: harsh_noon
+    lighting_overrides: {sun: 5.5, elevation: 42, azimuth: 120, colour: [1.0, 0.95, 0.85], zenith: [0.18, 0.4, 0.82], horizon: [0.8, 0.78, 0.7], ambient: 0.5, fog: 0.0005, fog_colour: [0.88, 0.82, 0.7], exposure: -0.9}
+    camera: {shot: aerial_establish, from: [390, -390, 190], to: [340, -340, 172], look: [0, 60, 0], look_to: [0, 60, 0], lens: 28, fstop: 8}
+    captions:
+      - {kind: chapter, text: '10:00 AM', sub: The base is overrun, at: 0.1, until: 2.2}
+    hud: {hours: 10.0, hours_end: 10.05, sub: 'BASE: OVERRUN'}
+    sfx: [{sound: gunfire, at: 0.5, gain_db: -18}, {sound: rumble, at: 0.0, gain_db: -12}]
+    music: {intensity: 0.65}
+    transition: {type: cut, duration: 0.0}
+
+  - id: c02_hangars
+    duration: 1.95
+    environment: {type: raptor_base, damage: 1, focus: [152, 60], raptors: [{count: 12, area: [157, 90, 4, 10], action: run, to: [163, 18], stagger: 0.8, speed: 11}]}
+    lighting: harsh_noon
+    lighting_overrides: {sun: 5.5, elevation: 42, azimuth: 120, colour: [1.0, 0.95, 0.85], zenith: [0.18, 0.4, 0.82], horizon: [0.8, 0.78, 0.7], ambient: 0.5, fog: 0.0005, fog_colour: [0.88, 0.82, 0.7], exposure: -0.9}
+    camera: {shot: static, from: [148.4, 52, 1.5], look: [155, 100, 3.2], look_to: [155, 100, 3.2], lens: 26, fstop: 5.6}
+    hud: {hours: 10.05, hours_end: 10.07, sub: 'BASE: OVERRUN'}
+    sfx: [{sound: screech, at: 0.3, gain_db: -8}]
+    music: {intensity: 0.7}
+    transition: {type: cut, duration: 0.0}
+
+  - id: c03_equipment
+    duration: 2.59
+    environment: {type: raptor_base, damage: 1, focus: [120, 26], perched: [[106.5, 24.0, 2.55, 200, 0.5]], leaps: [{at: [142, 12], target: [135.5, 24.5, 2.55], start: 0.7}], raptors: [{count: 6, area: [100, 6, 30, 6], action: run, to: [160, 4], stagger: 1.0}]}
+    lighting: harsh_noon
+    lighting_overrides: {sun: 5.5, elevation: 42, azimuth: 120, colour: [1.0, 0.95, 0.85], zenith: [0.18, 0.4, 0.82], horizon: [0.8, 0.78, 0.7], ambient: 0.5, fog: 0.0005, fog_colour: [0.88, 0.82, 0.7], exposure: -0.9}
+    camera: {shot: static, from: [112.5, 13.5, 2.7], look: [106.5, 24, 2.9], look_to: [106.5, 24, 2.9], lens: 30, fstop: 4}
+    hud: {hours: 10.07, hours_end: 10.1, sub: 'BASE: OVERRUN'}
+    sfx: [{sound: screech, at: 0.5, gain_db: -4}, {sound: metal, at: 1.1, gain_db: -6}]
+    music: {intensity: 0.7}
+    transition: {type: cut, duration: 0.0}
+
+  - id: c04_abandoned
+    duration: 2.34
+    environment: {type: raptor_base, damage: 1, focus: [-60, 115], vehicles: [{kind: humvee, at: [-48, 113], rot: 70, doors: true}, {kind: humvee, at: [-66, 118], rot: -25, doors: true}, {kind: mrap, at: [-86, 111], rot: 100}, {kind: truck, at: [-110, 120], rot: 15}], perched: [[-48, 113, 2.25, 140]], raptors: [{count: 5, area: [-75, 122, 20, 6], action: prowl, to: [-100, 116], stagger: 1.0}]}
+    lighting: harsh_noon
+    lighting_overrides: {sun: 5.5, elevation: 42, azimuth: 120, colour: [1.0, 0.95, 0.85], zenith: [0.18, 0.4, 0.82], horizon: [0.8, 0.78, 0.7], ambient: 0.5, fog: 0.0005, fog_colour: [0.88, 0.82, 0.7], exposure: -0.9}
+    camera: {shot: static, from: [-24, 106, 1.6], look: [-62, 117, 1.6], look_to: [-62, 117, 1.6], lens: 30, fstop: 5.6}
+    hud: {hours: 10.1, hours_end: 10.13, sub: 'BASE: OVERRUN'}
+    sfx: [{sound: screech, at: 1.0, gain_db: -14}]
+    music: {intensity: 0.62}
+    transition: {type: cut, duration: 0.0}
+
+  - id: c05_runway
+    duration: 3.09
+    environment: {type: raptor_base, damage: 1, focus: [200, 0], raptors: [{count: 24, area: [150, -16, 30, 10], action: run, to: [255, -36], stagger: 1.6}], helis: [{path: [[120, -60, 40], [220, -110, 70]], start: 0.0, speed: 18}]}
+    lighting: harsh_noon
+    lighting_overrides: {sun: 5.5, elevation: 42, azimuth: 120, colour: [1.0, 0.95, 0.85], zenith: [0.18, 0.4, 0.82], horizon: [0.8, 0.78, 0.7], ambient: 0.5, fog: 0.0005, fog_colour: [0.88, 0.82, 0.7], exposure: -0.9}
+    camera: {shot: static, from: [184, -62, 2.2], look: [200, 15, 5.0], look_to: [200, 15, 5.0], lens: 28, fstop: 6}
+    hud: {hours: 10.13, hours_end: 10.16, sub: 'AIRFIELD: CLOSED'}
+    sfx: [{sound: helicopter, at: 0.0, gain_db: -8}]
+    music: {intensity: 0.65}
+    transition: {type: cut, duration: 0.0}
+
+  - id: c06_positions
+    duration: 3.8
+    environment: {type: raptor_base, damage: 1, focus: [-255, -65], sandbags: [[-258.5, -96, -258.5, -78, 4.6], [-251.5, -52, -251.5, -34, 4.6]], soldiers: [{spots: [[-257.6, -92, 90, 4.6], [-257.6, -86, 90, 4.6], [-257.6, -81, 100, 4.6]], action: fire}, {spots: [[-252.4, -48, 270, 4.6], [-252.4, -40, 270, 4.6]], action: fire}], rings: [{centre: [-255, -87], radius: 25, count: 160, spread: 6}, {centre: [-255, -43], radius: 25, count: 140, spread: 6}]}
+    lighting: harsh_noon
+    lighting_overrides: {sun: 5.5, elevation: 42, azimuth: 120, colour: [1.0, 0.95, 0.85], zenith: [0.18, 0.4, 0.82], horizon: [0.8, 0.78, 0.7], ambient: 0.5, fog: 0.0005, fog_colour: [0.88, 0.82, 0.7], exposure: -0.9}
+    camera: {shot: push_in, from: [-208, -72, 22], to: [-212, -71, 21], look: [-255, -66, 4], look_to: [-255, -66, 4], lens: 30, fstop: 8}
+    hud: {hours: 10.16, hours_end: 10.2, sub: 'UNITS: ISOLATED'}
+    sfx: [{sound: gunfire, at: 0.4, gain_db: -10}, {sound: screech, at: 1.8, gain_db: -14}]
+    music: {intensity: 0.65}
+    transition: {type: cut, duration: 0.0}
+
+  - id: c07_one
+    duration: 2.64
+    environment: {type: raptor_base, damage: 1, focus: [50, 20], soldiers: [{spots: [[50, 10, 0]], action: aim}], raptors: [{id: one, at: [52.0, 31, 0], face: 180, action: prowl, path: [[52.0, 31], [51.6, 21]], speed: 2.6, screech_at: 1.7}]}
+    lighting: harsh_noon
+    lighting_overrides: {sun: 5.5, elevation: 42, azimuth: 120, colour: [1.0, 0.95, 0.85], zenith: [0.18, 0.4, 0.82], horizon: [0.8, 0.78, 0.7], ambient: 0.5, fog: 0.0005, fog_colour: [0.88, 0.82, 0.7], exposure: -0.9}
+    camera: {shot: static, from: [49.4, 8.3, 1.72], look: [51.8, 26, 1.3], look_to: [51.8, 26, 1.3], lens: 50, fstop: 3.5}
+    hud: {hours: 10.2, hours_end: 10.23, sub: 'UNITS: ISOLATED'}
+    sfx: [{sound: heartbeat, at: 0.0, gain_db: -14}, {sound: screech, at: 1.7, gain_db: -6}]
+    music: {intensity: 0.45}
+    transition: {type: cut, duration: 0.0}
+
+  - id: c08_thousands
+    duration: 2.03
+    environment: {type: raptor_base, damage: 1, focus: [0, 150], hordes: [{count: 2000, centre: [-120, 180], extent: [220, 120], facing: 0, groups: 8}, {count: 2000, centre: [100, 170], extent: [220, 120], facing: 180, groups: 8}, {count: 2000, centre: [0, 330], extent: [500, 100], path: [[0, 340], [0, 300]], speed: 5}, {count: 2400, centre: [0, 560], extent: [1000, 220], path: [[0, 580], [0, 520]], speed: 5}], rings: [{centre: [185, 80], radius: 40, count: 260}, {centre: [0, -20], radius: 36, count: 260}]}
+    lighting: harsh_noon
+    lighting_overrides: {sun: 5.5, elevation: 42, azimuth: 120, colour: [1.0, 0.95, 0.85], zenith: [0.18, 0.4, 0.82], horizon: [0.8, 0.78, 0.7], ambient: 0.5, fog: 0.0005, fog_colour: [0.88, 0.82, 0.7], exposure: -0.9}
+    camera: {shot: push_in, from: [60, -70, 55], to: [60, -96, 92], look: [0, 160, 0], look_to: [0, 160, 0], lens: 24, fstop: 8}
+    hud: {hours: 10.23, hours_end: 10.26, sub: 'UNITS: ISOLATED'}
+    sfx: [{sound: impact, at: 0.1, gain_db: -4}, {sound: rumble, at: 0.2, gain_db: -6}]
+    music: {intensity: 0.8}
+    transition: {type: cut, duration: 0.0}
+
+  - id: c09_ammo
+    duration: 2.52
+    environment: {type: raptor_interior, kind: position, magazines: 2, guard_action: fire, daylight: 1.2, outside_raptors: [[-6, 14], [3, 18]]}
+    lighting: interior_day
+    lighting_overrides: {sun: 0.0, elevation: 40, azimuth: 0, colour: [1.0, 1.0, 1.0], zenith: [0.01, 0.01, 0.02], horizon: [0.02, 0.02, 0.02], ambient: 0.05, fog: 0.0, exposure: -0.4}
+    camera: {shot: static, from: [2.5, -2.7, 1.25], look: [1.8, -1.1, 0.35], look_to: [1.8, -1.1, 0.35], lens: 35, fstop: 2.8, focus: [1.8, -1.2, 0.4]}
+    hud: {hours: 10.26, hours_end: 10.3, sub: 'AMMUNITION: LOW'}
+    sfx: [{sound: gunfire, at: 0.0, gain_db: -6}, {sound: gunfire, at: 1.4, gain_db: -8}]
+    music: {intensity: 0.6}
+    transition: {type: dissolve, duration: 0.4}
+
+  - id: d01_lockdown
+    duration: 5.24
+    environment: {type: raptor_interior, kind: corridor, runners: [{count: 5, start: 0.9}], close_at: 3.3, power: [[0, 0.8]], emergency: [[0, 0.0], [3.0, 0.0], [3.6, 0.6]]}
+    lighting: interior_day
+    lighting_overrides: {sun: 0.0, elevation: 40, azimuth: 0, colour: [1.0, 1.0, 1.0], zenith: [0.01, 0.01, 0.02], horizon: [0.02, 0.02, 0.02], ambient: 0.05, fog: 0.0, exposure: -0.4}
+    camera: {shot: static, from: [0.1, -14, 1.7], look: [0, 14, 1.6], look_to: [0, 14, 1.6], lens: 26, fstop: 4}
+    captions:
+      - {kind: chapter, text: '02:00 PM', sub: Total lockdown, at: 0.1, until: 2.2}
+    hud: {hours: 14.0, hours_end: 14.05, sub: LOCKDOWN}
+    sfx: [{sound: klaxon, at: 0.4, gain_db: -12}, {sound: thud, at: 4.9, gain_db: 0}]
+    music: {intensity: 0.55}
+    transition: {type: cut, duration: 0.0}
+
+  - id: d02_comms
+    duration: 3.11
+    environment: {type: raptor_interior, kind: command, wall: [lost, map, lost], consoles: [lost, radar, feed, lost, map, thermal], counts: [[0, '830,000']], light_energy: 100, officers: [[3.2, 3.0, 200.0, look_around, 0.3]]}
+    lighting: interior_day
+    lighting_overrides: {sun: 0.0, elevation: 40, azimuth: 0, colour: [1.0, 1.0, 1.0], zenith: [0.01, 0.01, 0.02], horizon: [0.02, 0.02, 0.02], ambient: 0.05, fog: 0.0, exposure: -0.4}
+    camera: {shot: push_in, from: [3.6, -5.0, 1.8], to: [3.25, -4.4, 1.8], look: [2.0, 8.8, 2.2], look_to: [2.0, 8.8, 2.2], lens: 26, fstop: 3.5}
+    hud: {hours: 14.05, hours_end: 14.08, sub: 'COMMS: LOST'}
+    sfx: [{sound: radio, at: 0.3, gain_db: -6}, {sound: radio, at: 1.9, gain_db: -10}]
+    music: {intensity: 0.5}
+    transition: {type: cut, duration: 0.0}
+
+  - id: d03_power
+    duration: 2.81
+    environment: {type: raptor_interior, kind: command, wall: [lost, map, count], counts: [[0, '830,000']], light_energy: 110, power: [[0, 1.0], [0.35, 1.0], [0.4, 0.0]], emergency: [[0, 0.0], [0.8, 0.0], [1.4, 1.0]]}
+    lighting: interior_day
+    lighting_overrides: {sun: 0.0, elevation: 40, azimuth: 0, colour: [1.0, 1.0, 1.0], zenith: [0.01, 0.01, 0.02], horizon: [0.02, 0.02, 0.02], ambient: 0.05, fog: 0.0, exposure: 0.5}
+    camera: {shot: static, from: [-5.2, -7.6, 2.4], look: [0.4, 8.0, 1.6], look_to: [0.4, 8.0, 1.6], lens: 22, fstop: 4}
+    hud: {hours: 14.08, hours_end: 14.11, sub: 'POWER: EMERGENCY'}
+    sfx: [{sound: powerdown, at: 0.3, gain_db: -4}, {sound: machinery, at: 1.2, gain_db: -14}]
+    music: {intensity: 0.5}
+    transition: {type: cut, duration: 0.0}
+
+  - id: d04_everywhere
+    duration: 2.64
+    environment: {type: raptor_base, damage: 1, focus: [0, -10], rings: [{centre: [0, -20], radius: 34, count: 300}], resting: [{area: [30, 40, 60, 40], count: 30}], hordes: [{count: 1200, centre: [0, 120], extent: [40, 160], path: [[0, 200], [0, 60]], speed: 5}], raptors: [{count: 8, area: [40, 30, 20, 20], action: prowl, to: [10, 10], stagger: 1.0}]}
+    lighting: harsh_noon
+    lighting_overrides: {sun: 5.5, elevation: 55, azimuth: -150, colour: [1.0, 0.93, 0.82], zenith: [0.17, 0.38, 0.8], horizon: [0.82, 0.78, 0.68], ambient: 0.5, fog: 0.0006, fog_colour: [0.9, 0.82, 0.68], exposure: -0.9}
+    camera: {shot: push_in, from: [62, 62, 40], to: [57, 54, 38], look: [0, -12, 0], look_to: [0, -12, 0], lens: 26, fstop: 8}
+    hud: {hours: 14.11, hours_end: 14.14, sub: 'POWER: EMERGENCY'}
+    sfx: [{sound: screech, at: 0.6, gain_db: -10}, {sound: rumble, at: 0.0, gain_db: -14}]
+    music: {intensity: 0.55}
+    transition: {type: cut, duration: 0.0}
+
+  - id: d05_motorpool
+    duration: 1.6
+    environment: {type: raptor_base, damage: 1, focus: [-120, 170], raptors: [{count: 10, area: [-110, 168, 40, 20], action: prowl, to: [-150, 172], stagger: 1.0}], vehicles: [{kind: humvee, at: [-96, 152], rot: 40, doors: true}], perched: [[-96, 152, 2.25, 120]]}
+    lighting: harsh_noon
+    lighting_overrides: {sun: 5.5, elevation: 55, azimuth: -150, colour: [1.0, 0.93, 0.82], zenith: [0.17, 0.38, 0.8], horizon: [0.82, 0.78, 0.68], ambient: 0.5, fog: 0.0006, fog_colour: [0.9, 0.82, 0.68], exposure: -0.9}
+    camera: {shot: static, from: [-72, 151, 2.4], look: [-120, 168, 1.0], look_to: [-120, 168, 1.0], lens: 28, fstop: 5.6}
+    hud: {hours: 14.14, hours_end: 14.15, sub: 'POWER: EMERGENCY'}
+    sfx: [{sound: screech, at: 0.8, gain_db: -14}]
+    music: {intensity: 0.55}
+    transition: {type: cut, duration: 0.0}
+
+  - id: d06_surrounded
+    duration: 1.64
+    environment: {type: raptor_base, damage: 1, focus: [185, 60], rings: [{centre: [120, 80], radius: 38, count: 220}, {centre: [185, 80], radius: 38, count: 220}, {centre: [250, 80], radius: 38, count: 220}], perched: [[178, 84, 19.4, 180], [196, 74, 19.4, 20]]}
+    lighting: harsh_noon
+    lighting_overrides: {sun: 5.5, elevation: 55, azimuth: -150, colour: [1.0, 0.93, 0.82], zenith: [0.17, 0.38, 0.8], horizon: [0.82, 0.78, 0.68], ambient: 0.5, fog: 0.0006, fog_colour: [0.9, 0.82, 0.68], exposure: -0.9}
+    camera: {shot: static, from: [185, -45, 32], look: [185, 80, 6], look_to: [185, 80, 6], lens: 26, fstop: 8}
+    hud: {hours: 14.15, hours_end: 14.17, sub: 'POWER: EMERGENCY'}
+    sfx: [{sound: rumble, at: 0.0, gain_db: -14}]
+    music: {intensity: 0.58}
+    transition: {type: cut, duration: 0.0}
+
+  - id: d07_response
+    duration: 3.58
+    environment: {type: raptor_base, damage: 1, focus: [0, -520], approach_road: true, smoke: 5, vehicles: [{kind: mrap, at: [-2.5, -540], rot: 0}, {kind: mrap, at: [3.0, -556], rot: 6}, {kind: humvee, at: [-1.0, -572], rot: -4}], soldiers: [{spots: [[6.0, -531, 4, 0], [8.0, -533, 10, 0], [-6.5, -534, 350, 0]], action: [point, ready, ready]}], helis: [{path: [[-36, -480, 32], [-30, -470, 34]], speed: 2}]}
+    lighting: harsh_noon
+    lighting_overrides: {sun: 5.5, elevation: 55, azimuth: -150, colour: [1.0, 0.93, 0.82], zenith: [0.17, 0.38, 0.8], horizon: [0.82, 0.78, 0.68], ambient: 0.5, fog: 0.0006, fog_colour: [0.9, 0.82, 0.68], exposure: -0.9}
+    camera: {shot: static, from: [-13, -566, 2.4], look: [0, -270, 14], look_to: [0, -270, 14], lens: 30, fstop: 6}
+    hud: {hours: 14.17, hours_end: 14.2, sub: 'RESPONSE TEAM: OUTSIDE'}
+    sfx: [{sound: radio, at: 0.3, gain_db: -6}, {sound: helicopter, at: 0.0, gain_db: -12}]
+    music: {intensity: 0.5}
+    transition: {type: cut, duration: 0.0}
+
+  - id: d08_reach
+    duration: 2.55
+    environment: {type: raptor_base, damage: 1, focus: [0, -20], rings: [{centre: [0, -20], radius: 34, count: 320}], resting: [{area: [-40, 40, 80, 30], count: 30}], hordes: [{count: 1500, centre: [0, 120], extent: [40, 160], facing: 180, groups: 6}], helis: [{path: [[120, 40, 70], [60, 120, 72], [-40, 110, 70]], speed: 22}]}
+    lighting: harsh_noon
+    lighting_overrides: {sun: 5.5, elevation: 55, azimuth: -150, colour: [1.0, 0.93, 0.82], zenith: [0.17, 0.38, 0.8], horizon: [0.82, 0.78, 0.68], ambient: 0.5, fog: 0.0006, fog_colour: [0.9, 0.82, 0.68], exposure: -0.9}
+    camera: {shot: orbit, from: [0, 0, 0], look: [0, -20, 0], look_to: [0, -20, 0], lens: 30, fstop: 8, centre: [0, -20, 0], radius: 120, height: 72, angle_from: 200, angle_to: 232}
+    hud: {hours: 14.2, hours_end: 14.22, sub: 'LANDING ZONE: HOT'}
+    sfx: [{sound: helicopter, at: 0.0, gain_db: -6}]
+    music: {intensity: 0.55}
+    transition: {type: cut, duration: 0.0}
+
+  - id: d09_first
+    duration: 5.61
+    environment: {type: raptor_base, damage: 1, focus: [0, 0], smoke: 6, fires: 2, hordes: [{count: 2400, centre: [0, 420], extent: [900, 200], facing: 180}, {count: 1600, centre: [-430, 0], extent: [160, 500], facing: 90}, {count: 1500, centre: [0, 130], extent: [600, 60], facing: 0}], rings: [{centre: [0, -20], radius: 36, count: 300}, {centre: [185, 80], radius: 40, count: 260}]}
+    lighting: golden_hour
+    lighting_overrides: {sun: 4.2, elevation: 12, azimuth: -105, colour: [1.0, 0.72, 0.46], zenith: [0.2, 0.32, 0.62], horizon: [0.95, 0.7, 0.48], ambient: 0.45, fog: 0.0008, fog_colour: [0.92, 0.76, 0.6], exposure: -0.4}
+    camera: {shot: aerial_establish, from: [-620, 320, 230], to: [-575, 275, 215], look: [0, 0, 0], look_to: [0, 0, 0], lens: 28, fstop: 8}
+    hud: {hours: 14.22, hours_end: 14.3, sub: 'BASE: NOT SECURE'}
+    sfx: [{sound: swell, at: 0.2, gain_db: -10}, {sound: gust, at: 2.0, gain_db: -18}]
+    music: {intensity: 0.6}
+    transition: {type: fade_black, duration: 0.6}
+
+  - id: e01_lights
+    duration: 4.56
+    environment: {type: raptor_base, night: true, damage: 1, lights_off: true, bunker_lit: true, focus: [0, 0], rings: [{centre: [0, -20], radius: 34, count: 300, eyes: true}], eyes: {area: [0, 80, 300, 200], count: 220, strength: 14.0, size: 0.12}, smoke: 3}
+    lighting: night_emergency
+    lighting_overrides: {sun: 0.35, elevation: 30, azimuth: 200, colour: [0.5, 0.6, 1.0], zenith: [0.008, 0.01, 0.035], horizon: [0.04, 0.04, 0.08], ambient: 0.3, fog: 0.0005, fog_colour: [0.08, 0.08, 0.12], exposure: 1.4}
+    camera: {shot: push_in, from: [32, 34, 6.5], to: [29, 30, 6.0], look: [0, -10, 3.5], look_to: [0, -10, 3.5], lens: 28, fstop: 5.6}
+    captions:
+      - {kind: chapter, text: '10:00 PM', sub: The longest night, at: 0.1, until: 2.2}
+    hud: {hours: 22.0, hours_end: 22.04, sub: 'POWER: EMERGENCY'}
+    sfx: [{sound: gust, at: 0.0, gain_db: -18}, {sound: screech, at: 2.4, gain_db: -16}]
+    music: {intensity: 0.4, wind: 0.3}
+    transition: {type: cut, duration: 0.0}
+
+  - id: e02_sounds
+    duration: 2.23
+    environment: {type: raptor_interior, kind: command, wall: [lost, map, thermal], light_energy: 110, power: [[0, 0.06]], emergency: [[0, 1.0]], operators: 0, officers: [[-0.8, -2.6, 200.0, look_around, 0.0], [0.7, -3.3, 160.0, look_around, 0.4]]}
+    lighting: interior_day
+    lighting_overrides: {sun: 0.0, elevation: 40, azimuth: 0, colour: [1.0, 1.0, 1.0], zenith: [0.01, 0.01, 0.02], horizon: [0.02, 0.02, 0.02], ambient: 0.05, fog: 0.0, exposure: 0.5}
+    camera: {shot: push_in, from: [-0.2, -6.6, 1.68], to: [-0.2, -6.2, 1.68], look: [-0.1, -2.8, 1.62], look_to: [-0.1, -2.8, 1.62], lens: 35, fstop: 2.8}
+    hud: {hours: 22.04, hours_end: 22.06, sub: 'POWER: EMERGENCY'}
+    sfx: [{sound: heartbeat, at: 0.0, gain_db: -12}, {sound: screech, at: 1.0, gain_db: -16}]
+    music: {intensity: 0.35}
+    transition: {type: cut, duration: 0.0}
+
+  - id: e03_metal
+    duration: 2.91
+    environment: {type: raptor_base, night: true, damage: 1, lights_off: true, focus: [170, 255], fires: 0, blazes: [[178.5, 249.5, 2.5]], perched: [[173, 255.5, 0.0, 200, 0.15]], topple: [{object: tower7, at: 1.35, duration: 1.3, angle: -82.0, axis: 0}], eyes: {area: [150, 300, 120, 40], count: 40}}
+    lighting: night_emergency
+    lighting_overrides: {sun: 0.35, elevation: 30, azimuth: 200, colour: [0.5, 0.6, 1.0], zenith: [0.008, 0.01, 0.035], horizon: [0.04, 0.04, 0.08], ambient: 0.3, fog: 0.0005, fog_colour: [0.08, 0.08, 0.12], exposure: 1.4}
+    camera: {shot: static, from: [175.5, 251.5, 1.6], look: [171, 262, 5.0], look_to: [171, 262, 5.0], lens: 28, fstop: 4, focus: [173, 255.5, 1.4]}
+    hud: {hours: 22.06, hours_end: 22.09, sub: 'POWER: EMERGENCY'}
+    sfx: [{sound: roar, at: 0.05, gain_db: -6}, {sound: screech, at: 0.75, gain_db: -6}, {sound: metal, at: 1.35, gain_db: 0}]
+    music: {intensity: 0.45}
+    transition: {type: cut, duration: 0.0}
+
+  - id: e04_thermal
+    duration: 3.81
+    environment: {type: raptor_base, night: true, damage: 1, thermal: true, focus: [0, 0], rings: [{centre: [0, -20], radius: 36, count: 420}, {centre: [-255, -87], radius: 25, count: 160}, {centre: [-255, -43], radius: 25, count: 140}], hordes: [{count: 1400, centre: [0, 120], extent: [40, 160], path: [[0, 200], [0, 70]], speed: 4}, {count: 1200, centre: [-150, -60], extent: [200, 30], path: [[-60, -60], [-230, -60]], speed: 4}]}
+    lighting: night_emergency
+    lighting_overrides: {sun: 0.5, elevation: 35, azimuth: 60, colour: [0.55, 0.65, 1.0], zenith: [0.01, 0.015, 0.05], horizon: [0.05, 0.05, 0.1], ambient: 0.35, fog: 0.0, fog_colour: [0.1, 0.1, 0.16], exposure: 0.0}
+    camera: {shot: push_in, from: [-110, -175, 92], to: [-100, -165, 88], look: [-70, -25, 0], look_to: [-70, -25, 0], lens: 28, fstop: 8}
+    captions:
+      - {text: 'THERMAL • 22:14', at: 0.2, until: 3.6}
+    hud: {hours: 22.09, hours_end: 22.13, sub: 'POWER: EMERGENCY'}
+    sfx: [{sound: radio, at: 0.2, gain_db: -14}, {sound: ping, at: 1.6, gain_db: -16}]
+    music: {intensity: 0.45}
+    transition: {type: cut, duration: 0.0}
+
+  - id: e05_exhausted
+    duration: 3.69
+    environment: {type: raptor_interior, kind: corridor, closed: true, exhausted: 6, supplies: true, power: [[0, 0.12]], emergency: [[0, 0.8]]}
+    lighting: interior_day
+    lighting_overrides: {sun: 0.0, elevation: 40, azimuth: 0, colour: [1.0, 1.0, 1.0], zenith: [0.01, 0.01, 0.02], horizon: [0.02, 0.02, 0.02], ambient: 0.05, fog: 0.0, exposure: 0.5}
+    camera: {shot: push_in, from: [0.2, -15.2, 1.45], to: [0.15, -14.6, 1.42], look: [0, -2, 0.8], look_to: [0, -2, 0.8], lens: 28, fstop: 4}
+    hud: {hours: 22.13, hours_end: 22.16, sub: 'SUPPLIES: LOW'}
+    sfx: [{sound: heartbeat, at: 0.0, gain_db: -16}]
+    music: {intensity: 0.35}
+    transition: {type: cut, duration: 0.0}
+
+  - id: e06_flicker
+    duration: 2.26
+    environment: {type: raptor_interior, kind: command, wall: [lost, map, thermal], light_energy: 110, operators: 4, power: [[0, 0.5], [0.55, 0.5], [0.6, 0.08], [0.95, 0.45], [1.35, 0.45], [1.4, 0.05], [1.85, 0.35]], emergency: [[0, 0.6]]}
+    lighting: interior_day
+    lighting_overrides: {sun: 0.0, elevation: 40, azimuth: 0, colour: [1.0, 1.0, 1.0], zenith: [0.01, 0.01, 0.02], horizon: [0.02, 0.02, 0.02], ambient: 0.05, fog: 0.0, exposure: -0.4}
+    camera: {shot: static, from: [4.6, -7.0, 2.0], look: [0, 8, 1.6], look_to: [0, 8, 1.6], lens: 24, fstop: 4}
+    hud: {hours: 22.16, hours_end: 22.18, sub: 'POWER: FAILING'}
+    sfx: [{sound: powerdown, at: 0.55, gain_db: -14}, {sound: tick, at: 1.4, gain_db: -12}]
+    music: {intensity: 0.35}
+    transition: {type: cut, duration: 0.0}
+
+  - id: e07_generators
+    duration: 2.87
+    environment: {type: raptor_interior, kind: generator, struggle: [0.3, 3.0], light_energy: 260, power: [[0, 0.7], [1.5, 0.45], [2.1, 0.55], [2.7, 0.3]], emergency: [[0, 0.5]]}
+    lighting: interior_day
+    lighting_overrides: {sun: 0.0, elevation: 40, azimuth: 0, colour: [1.0, 1.0, 1.0], zenith: [0.01, 0.01, 0.02], horizon: [0.02, 0.02, 0.02], ambient: 0.05, fog: 0.0, exposure: -0.4}
+    camera: {shot: push_in, from: [6.4, -4.6, 2.2], to: [6.0, -4.2, 2.2], look: [0, 0.5, 1.3], look_to: [0, 0.5, 1.3], lens: 22, fstop: 4}
+    hud: {hours: 22.18, hours_end: 22.2, sub: 'POWER: FAILING'}
+    sfx: [{sound: machinery, at: 0.0, gain_db: -6}, {sound: powerdown, at: 2.0, gain_db: -12}]
+    music: {intensity: 0.35}
+    transition: {type: cut, duration: 0.0}
+
+  - id: e08_dark
+    duration: 2.39
+    environment: {type: raptor_base, night: true, damage: 1, focus: [0, 150], bunker_lit: true, flood_energy: 200000, eyes: {area: [0, 60, 500, 380], count: 600, strength: 16.0, size: 0.35}}
+    lighting: night_emergency
+    lighting_overrides: {sun: 0.35, elevation: 30, azimuth: 200, colour: [0.5, 0.6, 1.0], zenith: [0.008, 0.01, 0.035], horizon: [0.04, 0.04, 0.08], ambient: 0.3, fog: 0.0005, fog_colour: [0.08, 0.08, 0.12], exposure: 1.4}
+    camera: {shot: static, from: [160, -190, 95], look: [0, 60, 0], look_to: [0, 60, 0], lens: 28, fstop: 8}
+    events:
+      - {type: blackout, target: 'tag:base_lights', start: 0.45, end: 1.15}
+    hud: {hours: 22.2, hours_end: 22.22, sub: 'POWER: OFFLINE'}
+    sfx: [{sound: powerdown, at: 0.35, gain_db: 0}, {sound: screech, at: 1.5, gain_db: -16}, {sound: gust, at: 0.8, gain_db: -14}]
+    music: {intensity: 0.15, wind: 0.35}
+    transition: {type: fade_black, duration: 0.6}
+
+  - id: f01_passed
+    duration: 2.36
+    environment: {type: raptor_base, dawn: true, damage: 2, lights_off: true, smoke: 9, focus: [0, 0], approach_road: true}
+    lighting: golden_hour
+    lighting_overrides: {sun: 2.0, elevation: 5, azimuth: 80, colour: [1.0, 0.58, 0.4], zenith: [0.08, 0.14, 0.36], horizon: [0.98, 0.58, 0.42], ambient: 0.45, fog: 0.0007, fog_colour: [0.82, 0.6, 0.52], exposure: 0.2}
+    camera: {shot: push_in, from: [-320, -1120, 34], to: [-318, -1110, 34], look: [0, 0, 30], look_to: [0, 0, 30], lens: 42, fstop: 8}
+    captions:
+      - {kind: chapter, text: '04:00 AM', sub: 24 hours later, at: 0.1, until: 2.2}
+    hud: {hours: 28.0, hours_end: 28.03, sub: 'POWER: OFFLINE'}
+    sfx: [{sound: gust, at: 0.0, gain_db: -16}]
+    music: {intensity: 0.3, wind: 0.3}
+    transition: {type: cut, duration: 0.0}
+
+  - id: f02_slowed
+    duration: 1.82
+    environment: {type: raptor_base, dawn: true, damage: 2, lights_off: true, focus: [-120, 170], resting: [{area: [-120, 172, 130, 56], count: 55}], raptors: [{count: 3, area: [-95, 160, 10, 10], action: walk, to: [-110, 175], stagger: 1.0}]}
+    lighting: golden_hour
+    lighting_overrides: {sun: 2.0, elevation: 5, azimuth: 80, colour: [1.0, 0.58, 0.4], zenith: [0.08, 0.14, 0.36], horizon: [0.98, 0.58, 0.42], ambient: 0.45, fog: 0.0007, fog_colour: [0.82, 0.6, 0.52], exposure: 0.2}
+    camera: {shot: static, from: [-60, 140, 9.0], look: [-118, 176, 0.0], look_to: [-118, 176, 0.0], lens: 28, fstop: 6}
+    hud: {hours: 28.03, hours_end: 28.05, sub: 'SURVIVORS: TRAPPED'}
+    music: {intensity: 0.3, wind: 0.2}
+    transition: {type: cut, duration: 0.0}
+
+  - id: f03_reinforce
+    duration: 4.07
+    environment: {type: raptor_base, dawn: true, damage: 2, lights_off: true, smoke: 9, focus: [0, -800], approach_road: true, convoy: {path: [[0, -1160], [0, -700]], count: 6, speed: 11, lit: true}, helis: [{path: [[-40, -1150, 40], [-25, -600, 45]], speed: 30}, {path: [[55, -1180, 55], [70, -620, 60]], speed: 30}]}
+    lighting: golden_hour
+    lighting_overrides: {sun: 2.0, elevation: 5, azimuth: 80, colour: [1.0, 0.58, 0.4], zenith: [0.08, 0.14, 0.36], horizon: [0.98, 0.58, 0.42], ambient: 0.45, fog: 0.0007, fog_colour: [0.82, 0.6, 0.52], exposure: 0.2}
+    camera: {shot: tracking, from: [-6, -1200, 3.0], to: [-6, -1154, 3.0], look: [0, -300, 5], look_to: [0, -280, 5], lens: 35, fstop: 6}
+    hud: {hours: 28.05, hours_end: 28.1, sub: 'REINFORCEMENTS: INBOUND'}
+    sfx: [{sound: helicopter, at: 0.0, gain_db: -6}, {sound: rumble, at: 0.0, gain_db: -12}]
+    music: {intensity: 0.5}
+    transition: {type: cut, duration: 0.0}
+
+  - id: f04_fence
+    duration: 1.45
+    environment: {type: raptor_base, dawn: true, damage: 2, lights_off: true, smoke: 4, focus: [-120, 260], raptors: [{count: 8, area: [-121, 252, 18, 8], action: walk, to: [-121, 300], stagger: 1.0}]}
+    lighting: golden_hour
+    lighting_overrides: {sun: 2.0, elevation: 5, azimuth: 80, colour: [1.0, 0.58, 0.4], zenith: [0.08, 0.14, 0.36], horizon: [0.98, 0.58, 0.42], ambient: 0.45, fog: 0.0007, fog_colour: [0.82, 0.6, 0.52], exposure: 0.2}
+    camera: {shot: static, from: [-108, 224, 20], look: [-121, 263, 0], look_to: [-121, 263, 0], lens: 26, fstop: 8}
+    hud: {hours: 28.1, hours_end: 28.11, sub: 'REINFORCEMENTS: INBOUND'}
+    music: {intensity: 0.5}
+    transition: {type: cut, duration: 0.0}
+
+  - id: f05_wrecks
+    duration: 2.22
+    environment: {type: raptor_base, dawn: true, damage: 2, lights_off: true, focus: [185, 40], vehicles: [{kind: mrap, at: [176, 32], rot: 30, burnt: true}, {kind: humvee, at: [196, 22], rot: -60, burnt: true}], perched: [[176, 32, 3.2, 120]]}
+    lighting: golden_hour
+    lighting_overrides: {sun: 2.0, elevation: 5, azimuth: 80, colour: [1.0, 0.58, 0.4], zenith: [0.08, 0.14, 0.36], horizon: [0.98, 0.58, 0.42], ambient: 0.45, fog: 0.0007, fog_colour: [0.82, 0.6, 0.52], exposure: 0.2}
+    camera: {shot: static, from: [168, -2, 3.0], look: [186, 60, 7], look_to: [186, 60, 7], lens: 26, fstop: 6}
+    hud: {hours: 28.11, hours_end: 28.13, sub: 'REINFORCEMENTS: INBOUND'}
+    music: {intensity: 0.5}
+    transition: {type: cut, duration: 0.0}
+
+  - id: f07_survivors
+    duration: 3.71
+    environment: {type: raptor_interior, kind: command, wall: [feed, map, feed], consoles: [lost, feed, map], light_energy: 110, power: [[0, 0.08]], emergency: [[0, 1.0]], exhausted: 6, operators: 0, officers: [[1.0, 6.0, 0.0, look_around, 0.0]]}
+    lighting: interior_day
+    lighting_overrides: {sun: 0.0, elevation: 40, azimuth: 0, colour: [1.0, 1.0, 1.0], zenith: [0.01, 0.01, 0.02], horizon: [0.02, 0.02, 0.02], ambient: 0.05, fog: 0.0, exposure: 1.4}
+    camera: {shot: push_in, from: [3.0, -4.2, 1.7], to: [2.7, -4.4, 1.65], look: [-4.5, -8.1, 0.7], look_to: [-4.5, -8.1, 0.7], lens: 26, fstop: 4}
+    hud: {hours: 28.13, hours_end: 28.16, sub: 'SURVIVORS: TRAPPED'}
+    sfx: [{sound: radio, at: 1.2, gain_db: -8}]
+    music: {intensity: 0.4}
+    transition: {type: cut, duration: 0.0}
+
+  - id: f08_hunting
+    duration: 3.1
+    environment: {type: raptor_base, dawn: true, damage: 2, lights_off: true, smoke: 9, focus: [0, 60], hordes: [{count: 2000, centre: [-130, 190], extent: [200, 110], facing: 0}, {count: 2000, centre: [150, 150], extent: [260, 100], facing: 180}, {count: 1600, centre: [0, 360], extent: [500, 120], facing: 90}], rings: [{centre: [0, -20], radius: 36, count: 300}], resting: [{area: [0, 60, 300, 120], count: 120}]}
+    lighting: golden_hour
+    lighting_overrides: {sun: 2.0, elevation: 5, azimuth: 80, colour: [1.0, 0.58, 0.4], zenith: [0.08, 0.14, 0.36], horizon: [0.98, 0.58, 0.42], ambient: 0.45, fog: 0.0007, fog_colour: [0.82, 0.6, 0.52], exposure: 0.2}
+    camera: {shot: orbit, from: [0, 0, 0], look: [0, 60, 0], look_to: [0, 60, 0], lens: 26, fstop: 8, centre: [0, 60, 0], radius: 430, height: 200, angle_from: -128, angle_to: -112}
+    hud: {hours: 28.16, hours_end: 28.2, sub: 'SURVIVORS: TRAPPED'}
+    sfx: [{sound: swell, at: 0.2, gain_db: -8}]
+    music: {intensity: 0.65}
+    transition: {type: cut, duration: 0.0}
+
+  - id: f09_wreck
+    duration: 3.53
+    environment: {type: raptor_base, dawn: true, damage: 2, lights_off: true, focus: [12, 218], vehicles: [{kind: mrap, at: [12, 218], rot: 20, burnt: true}], perched: [[11.2, 217.6, 3.2, 100, 0.7], [13.4, 219.2, 3.2, 60]]}
+    lighting: golden_hour
+    lighting_overrides: {sun: 2.0, elevation: 5, azimuth: 80, colour: [1.0, 0.58, 0.4], zenith: [0.08, 0.14, 0.36], horizon: [0.98, 0.58, 0.42], ambient: 0.45, fog: 0.0007, fog_colour: [0.82, 0.6, 0.52], exposure: 0.2}
+    camera: {shot: static, from: [-6, 214.5, 0.8], look: [12, 218.5, 3.4], look_to: [12, 218.5, 3.4], lens: 30, fstop: 5.6}
+    hud: {hours: 28.2, hours_end: 28.23, sub: 'SURVIVORS: TRAPPED'}
+    sfx: [{sound: screech, at: 0.7, gain_db: -4}]
+    music: {intensity: 0.7}
+    transition: {type: cut, duration: 0.0}
+
+  - id: f10_surveillance
+    duration: 3.94
+    environment: {type: raptor_base, dawn: true, damage: 2, thermal: true, focus: [0, 300], hordes: [{count: 2000, centre: [0, 520], extent: [70, 300], path: [[0, 420], [0, 760]], speed: 7}, {count: 2000, centre: [-320, 560], extent: [70, 300], path: [[-180, 420], [-420, 760]], speed: 7}, {count: 2000, centre: [320, 560], extent: [70, 300], path: [[180, 420], [420, 760]], speed: 7}, {count: 1600, centre: [0, 1000], extent: [1200, 200], path: [[0, 960], [0, 1100]], speed: 7}]}
+    lighting: night_emergency
+    lighting_overrides: {sun: 0.5, elevation: 35, azimuth: 60, colour: [0.55, 0.65, 1.0], zenith: [0.01, 0.015, 0.05], horizon: [0.05, 0.05, 0.1], ambient: 0.35, fog: 0.0, fog_colour: [0.1, 0.1, 0.16], exposure: 0.0}
+    camera: {shot: push_in, from: [0, 330, 820], to: [0, 360, 800], look: [0, 760, 0], look_to: [0, 760, 0], lens: 30, fstop: 8}
+    captions:
+      - {text: SURVEILLANCE FEED • DRONE 2, at: 0.2, until: 3.7}
+    hud: {hours: 28.23, hours_end: 28.27, sub: 'SURVEILLANCE: ACTIVE'}
+    sfx: [{sound: drone_buzz, at: 0.0, gain_db: -12}, {sound: ping, at: 1.2, gain_db: -16}]
+    music: {intensity: 0.55}
+    transition: {type: cut, duration: 0.0}
+
+  - id: f11_staying
+    duration: 1.43
+    environment: {type: raptor_base, dawn: true, damage: 2, lights_off: true, focus: [0, 260], raptors: [{count: 24, area: [0, 246, 14, 16], action: run, to: [0, 340], stagger: 1.0}], hordes: [{count: 1600, centre: [0, 420], extent: [120, 120], path: [[0, 320], [0, 700]], speed: 9}]}
+    lighting: golden_hour
+    lighting_overrides: {sun: 2.0, elevation: 5, azimuth: 80, colour: [1.0, 0.58, 0.4], zenith: [0.08, 0.14, 0.36], horizon: [0.98, 0.58, 0.42], ambient: 0.45, fog: 0.0007, fog_colour: [0.82, 0.6, 0.52], exposure: 0.2}
+    camera: {shot: static, from: [-6, 232, 2.2], look: [0, 300, 1.6], look_to: [0, 300, 1.6], lens: 28, fstop: 5.6}
+    hud: {hours: 28.27, hours_end: 28.28, sub: 'THREAT: MOVING'}
+    sfx: [{sound: rumble, at: 0.0, gain_db: -8}]
+    music: {intensity: 0.65}
+    transition: {type: cut, duration: 0.0}
+
+  - id: f12_spreading
+    duration: 2.1
+    environment: {type: raptor_desert, dawn: true, hordes: [{count: 1800, centre: [-200, 560], extent: [160, 120], path: [[-120, 420], [-420, 800]], speed: 11, dust: true, scale: 1.3}, {count: 1800, centre: [0, 600], extent: [160, 120], path: [[0, 430], [0, 900]], speed: 11, dust: true, scale: 1.3}, {count: 1800, centre: [200, 560], extent: [160, 120], path: [[120, 420], [420, 800]], speed: 11, dust: true, scale: 1.3}, {count: 2400, centre: [0, 1100], extent: [1400, 200], path: [[0, 1000], [0, 1300]], speed: 11, scale: 1.6}]}
+    lighting: golden_hour
+    lighting_overrides: {sun: 2.0, elevation: 5, azimuth: 80, colour: [1.0, 0.58, 0.4], zenith: [0.08, 0.14, 0.36], horizon: [0.98, 0.58, 0.42], ambient: 0.45, fog: 0.0007, fog_colour: [0.82, 0.6, 0.52], exposure: 0.2}
+    camera: {shot: push_in, from: [0, 300, 70], to: [0, 330, 74], look: [0, 700, 0], look_to: [0, 700, 0], lens: 26, fstop: 8}
+    hud: {hours: 28.28, hours_end: 28.31, sub: 'THREAT: SPREADING'}
+    sfx: [{sound: rumble, at: 0.0, gain_db: -6}, {sound: swell, at: 0.3, gain_db: -10}]
+    music: {intensity: 0.75}
+    transition: {type: cut, duration: 0.0}
+
+  - id: f13_problem
+    duration: 2.02
+    environment: {type: raptor_base, dawn: true, damage: 2, lights_off: true, smoke: 9, focus: [0, -560], approach_road: true, vehicles: [{kind: mrap, at: [-2.5, -566], rot: 0}, {kind: mrap, at: [6.0, -580], rot: 8}], soldiers: [{spots: [[1.5, -556.5, 0, 0]], action: point}, {spots: [[4.5, -560, 20], [-5.0, -559, 340]], action: ready}], helis: [{path: [[-60, -500, 60], [-40, -380, 70]], speed: 25}, {path: [[60, -520, 80], [90, -400, 85]], speed: 25}]}
+    lighting: golden_hour
+    lighting_overrides: {sun: 2.0, elevation: 5, azimuth: 80, colour: [1.0, 0.58, 0.4], zenith: [0.08, 0.14, 0.36], horizon: [0.98, 0.58, 0.42], ambient: 0.45, fog: 0.0007, fog_colour: [0.82, 0.6, 0.52], exposure: 0.2}
+    camera: {shot: static, from: [2.6, -560.4, 1.2], look: [1.0, -552, 2.4], look_to: [1.0, -552, 2.4], lens: 32, fstop: 4}
+    hud: {hours: 28.31, hours_end: 28.33, sub: 'THREAT: SPREADING'}
+    sfx: [{sound: helicopter, at: 0.0, gain_db: -12}, {sound: gust, at: 0.4, gain_db: -16}]
+    music: {intensity: 0.6}
+    transition: {type: cut, duration: 0.0}
+
+  - id: f14_beginning
+    duration: 3.88
+    environment: {type: raptor_desert, dawn: true, city_glow: [800, 2900], raptors: [{id: lone, at: [0, 321, 0], face: 25, action: idle, screech_at: 2.4}]}
+    lighting: golden_hour
+    lighting_overrides: {sun: 2.0, elevation: 5, azimuth: 80, colour: [1.0, 0.58, 0.4], zenith: [0.08, 0.14, 0.36], horizon: [0.98, 0.58, 0.42], ambient: 0.45, fog: 0.0007, fog_colour: [0.82, 0.6, 0.52], exposure: 0.2}
+    camera: {shot: push_in, from: [-2.6, 313.4, 0.55], to: [-2.3, 314.1, 0.58], look: [0.6, 321.5, 1.7], look_to: [0.6, 321.5, 1.7], lens: 30, fstop: 4}
+    hud: {hours: 28.33, hours_end: 28.37, sub: 'THREAT: SPREADING'}
+    sfx: [{sound: gust, at: 0.0, gain_db: -14}, {sound: screech, at: 2.4, gain_db: -2}]
+    music: {intensity: 0.55, wind: 0.3}
+    transition: {type: cut, duration: 0.0}
+
+  - id: f15_final
+    duration: 6.64
+    environment: {type: raptor_desert, dawn: true, hordes: [{count: 2400, centre: [0, 560], extent: [600, 160], path: [[0, 470], [0, 760]], speed: 9, dust: true, scale: 1.3}, {count: 1800, centre: [-300, 520], extent: [300, 140], path: [[-200, 450], [-500, 800]], speed: 9, dust: true, scale: 1.3}, {count: 2400, centre: [0, 1100], extent: [1600, 220], path: [[0, 1000], [0, 1300]], speed: 9, scale: 1.6}]}
+    lighting: golden_hour
+    lighting_overrides: {sun: 2.0, elevation: 5, azimuth: 80, colour: [1.0, 0.58, 0.4], zenith: [0.08, 0.14, 0.36], horizon: [0.98, 0.58, 0.42], ambient: 0.45, fog: 0.0007, fog_colour: [0.82, 0.6, 0.52], exposure: 0.2}
+    camera: {shot: push_in, from: [0, 300, 14], to: [0, 316, 34], look: [0, 700, 0], look_to: [0, 700, 0], lens: 26, fstop: 8}
+    captions:
+      - {kind: title, text: ONE MILLION RAPTORS., at: 0.4, until: 6.4, y: 0.62}
+      - {kind: title, text: ONE MILITARY BASE., at: 1.7, until: 6.4, y: 0.5}
+      - {kind: title, text: 24 HOURS TO SURVIVE., at: 2.9, until: 6.4, y: 0.38}
+    sfx: [{sound: impact, at: 0.4, gain_db: -4}, {sound: impact, at: 1.7, gain_db: -6}, {sound: impact, at: 2.9, gain_db: -4}, {sound: screech, at: 4.4, gain_db: -10}]
+    music: {intensity: 0.8}
+    transition: {type: cut, duration: 0.0}

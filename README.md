@@ -6,7 +6,7 @@ FFmpeg assembles the film with transitions, captions, narration, music, effects 
 Everything is free and open-source software and runs on one machine: no cloud rendering, no SaaS,
 no accounts.
 
-Seven productions ship with the repository:
+Eight productions ship with the repository:
 
 - **"What Happens If The World Runs Out Of Water In 24 Hours?"** (`projects/water-crisis`): a
   hypothetical scenario told hour by hour (1, 2, 4, 8, 12, 15, 20, 24) in eighteen shots over
@@ -43,8 +43,15 @@ Seven productions ship with the repository:
   and independent diners fill up, families cook at home, and when the boycott ends the queues
   return, but not all of them; it closes on whether America got healthier or just switched
   chains. The chains on screen are generic colour schemes and plain words, never real logos.
+- **"Operation Raptor: The Day The Base Fell"** (`projects/raptor-base`): one million velociraptors
+  converge on a classified military installation in the Nevada desert, in fifty-eight shots over 177
+  seconds under a 24-hour clock. Thermal cameras and radar pick them up at 04:00; at dawn the base
+  fights back with floodlights, fences, armour and rifles and the first wave falls, until a gate
+  gives way. By noon it is overrun, by afternoon in lockdown, at night the power fails, and at the
+  next dawn reinforcements find the survivors trapped in the bunker and the raptors spreading
+  across the desert. The base, units and markings are generic.
 
-All seven are built from the same pipeline; only the YAML files and the environments they call differ.
+All eight are built from the same pipeline; only the YAML files and the environments they call differ.
 
 ## Toolchain
 
@@ -239,7 +246,17 @@ boom, a sea turtle and fish. The fast-food film's set is in `studio/blender/envi
 warehouse, yard or farm; `leaving`), `tv_studio`, `main_street` (`busy`, `walkers`, `queue`) and
 `town_aerial`. `studio/assets/fastfood.py` holds the generic restaurants with drive-through lanes
 and menu boards, food and kitchen kit, pallets, produce, balloons, billboards and a franchise
-office's paperwork. Character roles: civilian, shopper, child,
+office's paperwork. The raptor film's set is in `studio/blender/environments_raptor.py`, one base
+layout for every exterior: `raptor_base` (`night`, `dawn`, `damage` 0 to 2, `gate` closed, fallen or
+`{fall_at}`, `focus` (only lights near it cast light), `floodlights`, `beams`, `depot`,
+`abandoned`, `smoke`, `fires`, `emergency`, `lights_off`, `approach_road`, `thermal`, and its cast:
+`soldiers`, `raptors`, `hordes`, `rings`, `resting`, `perched`, `leaps`, `eyes`, `vehicles`,
+`convoy`, `helis`, `sandbags`, `topple`), `raptor_interior` (`kind` command, corridor, generator or
+position, with `power` and `emergency` light schedules) and `raptor_desert` (`base_at`, `sensor`,
+`silhouettes`, `road`, `city_glow`). `thermal: true` re-shades any shot as a white-hot thermal
+picture. `studio/assets/raptors.py` holds the rigged velociraptors (run, prowl, walk, idle,
+screech, leap, fall, lie) and the merged packs; `studio/assets/military.py` the generic base kit,
+vehicles, aircraft, soldiers with rifles and the command centre's consoles and screens. Character roles: civilian, shopper, child,
 nurse, doctor, paramedic, worker, farmer, police, soldier, fisherman; actions: idle, walk, run,
 look_around, point, fall, carry, gather, react, queue, crouch, stand, scatter. Events include water levels, visibility,
 movement, spin, flicker, flash, scale, depletion, sun and `blackout` (staggered switch-off of lit

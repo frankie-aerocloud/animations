@@ -1,0 +1,88 @@
+id: raptor-base
+title: "Operation Raptor: The Day The Base Fell"
+language: en-GB
+hud_label: "OPERATION RAPTOR"
+hud_wrap: 24           # a 24-hour clock from 04:00 round to 04:00 the next morning
+music_style: epic      # string ostinato, brass swells and timpani over the tension pad
+premise: >
+  Hypothetical 24-hour military disaster. One million velociraptors converge on a classified US
+  military installation in the Nevada desert. The base fights with everything it has, floodlights,
+  fences, armour and firepower, and is still overwhelmed by sheer numbers; by the next dawn the
+  survivors are trapped in the command bunker and the raptors are spreading across the desert.
+  The base, units and markings are generic.
+render: {}
+assets: assets/manifest.yaml
+audio:
+  narration_dir: audio/narration
+  music_file: null
+  sfx_dir: audio/sfx
+  narration: {length_scale: 0.85, noise_w: 0.0}   # brisk enough for the whole script under 180 s; fixed line lengths keep the timing exact
+style:
+  palette:                          # production colours (linear RGB); merged over config/style.yaml
+    # velociraptors
+    raptor_skin: [0.36, 0.24, 0.10]
+    raptor_stripe: [0.10, 0.06, 0.03]
+    raptor_belly: [0.58, 0.48, 0.32]
+    raptor_claw: [0.03, 0.03, 0.03]
+    raptor_eye: [0.95, 0.62, 0.04]
+    raptor_mouth: [0.30, 0.04, 0.04]
+    # the base
+    army_green: [0.12, 0.14, 0.06]
+    army_tan: [0.42, 0.33, 0.20]
+    army_dark: [0.05, 0.055, 0.05]
+    steel_mil: [0.26, 0.27, 0.27]
+    concrete_mil: [0.40, 0.38, 0.34]
+    concrete_dark: [0.18, 0.17, 0.16]
+    glass_mil: [0.04, 0.06, 0.07]
+    fence_mesh: [0.20, 0.21, 0.22]
+    wire: [0.22, 0.22, 0.22]
+    sandbag: [0.40, 0.33, 0.20]
+    sandbag_dark: [0.33, 0.27, 0.16]
+    warning_red: [0.65, 0.05, 0.03]
+    hangar_grey: [0.33, 0.35, 0.35]
+    hangar_door: [0.26, 0.28, 0.29]
+    hangar_dark: [0.03, 0.03, 0.03]
+    jet_grey: [0.30, 0.32, 0.34]
+    transport_grey: [0.22, 0.24, 0.22]
+    canvas_mil: [0.20, 0.20, 0.10]
+    charred: [0.03, 0.025, 0.02]
+    runway: [0.07, 0.07, 0.07]
+    runway_white: [0.80, 0.80, 0.78]
+    runway_light: [1.0, 0.85, 0.50]
+    apron: [0.22, 0.21, 0.20]
+    hazard_yellow: [0.85, 0.60, 0.02]
+    hazard_black: [0.03, 0.03, 0.03]
+    brass: [0.75, 0.52, 0.15]
+    ration: [0.38, 0.32, 0.16]
+    # lights
+    lamp_white: [1.0, 0.96, 0.88]
+    lamp_warm: [1.0, 0.72, 0.42]
+    lamp_cool: [0.85, 0.92, 1.0]
+    emergency_red: [1.0, 0.06, 0.03]
+    muzzle: [1.0, 0.75, 0.30]
+    outside_day: [1.0, 0.92, 0.75]
+    outside_dawn: [1.0, 0.60, 0.35]
+    # the command bunker and its screens
+    bunker_wall: [0.22, 0.23, 0.22]
+    bunker_floor: [0.12, 0.12, 0.12]
+    bunker_ceiling: [0.16, 0.16, 0.16]
+    console_grey: [0.10, 0.11, 0.12]
+    screen_dark: [0.01, 0.015, 0.02]
+    screen_red: [0.25, 0.01, 0.01]
+    feed_grey: [0.12, 0.13, 0.13]
+    radar_dark: [0.0, 0.04, 0.02]
+    radar_green: [0.10, 1.0, 0.35]
+    count_amber: [1.0, 0.55, 0.05]
+    map_blue: [0.01, 0.04, 0.09]
+    map_line: [0.25, 0.65, 1.0]
+    # thermal camera (white-hot)
+    thermal_cold: [0.07, 0.02, 0.14]
+    thermal_ground: [0.14, 0.03, 0.20]
+    thermal_warm: [1.0, 0.35, 0.05]
+    thermal_hot: [1.0, 0.93, 0.65]
+    # fire and smoke
+    smoke: [0.10, 0.09, 0.09]
+    smoke_light: [0.38, 0.36, 0.33]
+    smoke_pale: [0.62, 0.60, 0.56]
+    flame_hot: [1.0, 0.42, 0.06]
+    flame_deep: [0.85, 0.14, 0.02]

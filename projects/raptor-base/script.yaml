@@ -1,0 +1,58 @@
+# Narration in the brief's wording at length_scale 0.85 with noise_w 0. `at` is seconds after the start of the named scene.
+lines:
+  - {id: r01, scene: a01_base, at: 2.30, text: "It starts at a classified military installation in Nevada."}
+  - {id: r02, scene: a02_shift, at: 0.15, text: "An overnight security team detects thousands of unidentified heat signatures approaching from the desert."}
+  - {id: r03, scene: a04_numbers, at: 0.15, text: "Then the numbers keep climbing."}
+  - {id: r04, scene: a04_numbers, at: 1.72, text: "10,000. 100,000. 500,000."}
+  - {id: r05, scene: a05_confirm, at: 0.15, text: "At 4:30 AM, military command receives the confirmation."}
+  - {id: r06, scene: a06_million, at: 0.40, text: "One million velociraptors."}
+  - {id: r07, scene: a07_alert, at: 0.30, text: "The base goes into maximum alert."}
+  - {id: r08, scene: a08_never, at: 0.15, text: "Nobody has ever encountered anything like this."}
+  - {id: r09, scene: b01_perimeter, at: 0.80, text: "The first dinosaurs reach the perimeter."}
+  - {id: r10, scene: b02_floodlights, at: 0.15, text: "Floodlights illuminate thousands of creatures rushing towards the security fences."}
+  - {id: r11, scene: b03_fire, at: 0.15, text: "Soldiers open fire."}
+  - {id: r12, scene: b04_falls, at: 0.15, text: "The first wave falls, but thousands more keep coming."}
+  - {id: r13, scene: b05_holds, at: 0.15, text: "The perimeter holds in some locations."}
+  - {id: r14, scene: b06_gate, at: 0.15, text: "Then a security gate is overwhelmed."}
+  - {id: r15, scene: b07_depot, at: 0.15, text: "Velociraptors flood into the vehicle depot."}
+  - {id: r16, scene: b08_withdraw, at: 0.15, text: "Within minutes, military personnel are ordered to abandon exposed positions and retreat into secured buildings."}
+  - {id: r17, scene: b10_attack, at: 0.15, text: "The base is officially under attack."}
+  - {id: r18, scene: c01_overrun, at: 0.80, text: "Four hours into the attack, the situation is deteriorating."}
+  - {id: r19, scene: c02_hangars, at: 0.15, text: "Raptors are running between hangars, destroying equipment and attacking anything moving."}
+  - {id: r20, scene: c04_abandoned, at: 0.15, text: "Vehicles are abandoned across the installation."}
+  - {id: r21, scene: c05_runway, at: 0.15, text: "Aircraft operations are suspended as the runway becomes unsafe."}
+  - {id: r22, scene: c06_positions, at: 0.15, text: "Military personnel are separated into isolated defensive positions."}
+  - {id: r23, scene: c07_one, at: 0.15, text: "The problem isn't that one raptor is impossible to stop."}
+  - {id: r24, scene: c08_thousands, at: 0.15, text: "It's that there are hundreds of thousands."}
+  - {id: r25, scene: c09_ammo, at: 0.15, text: "And the ammunition won't last forever."}
+  - {id: r26, scene: d01_lockdown, at: 0.80, text: "Ten hours."}
+  - {id: r27, scene: d01_lockdown, at: 1.88, text: "The remaining personnel retreat into reinforced command facilities."}
+  - {id: r28, scene: d02_comms, at: 0.15, text: "Communications with several sections of the base have been lost."}
+  - {id: r29, scene: d03_power, at: 0.50, text: "Emergency power is activated."}
+  - {id: r30, scene: d04_everywhere, at: 0.15, text: "Outside, the dinosaurs are everywhere."}
+  - {id: r31, scene: d05_motorpool, at: 0.15, text: "Some are roaming the motor pools. Others are surrounding the hangars."}
+  - {id: r32, scene: d07_response, at: 0.15, text: "A military response team attempts to establish contact with survivors."}
+  - {id: r33, scene: d08_reach, at: 0.15, text: "But nobody can safely reach the main installation."}
+  - {id: r34, scene: d09_first, at: 0.15, text: "For the first time, the US military is unable to secure one of its own bases."}
+  - {id: r35, scene: e01_lights, at: 0.80, text: "Eighteen hours."}
+  - {id: r36, scene: e01_lights, at: 1.96, text: "The lights are still on inside the command centre."}
+  - {id: r37, scene: e02_sounds, at: 0.15, text: "Outside, the sounds are horrifying."}
+  - {id: r38, scene: e03_metal, at: 0.15, text: "Roaring. Screaming. Metal collapsing."}
+  - {id: r39, scene: e04_thermal, at: 0.15, text: "Thermal cameras show thousands of moving targets surrounding the remaining buildings."}
+  - {id: r40, scene: e05_exhausted, at: 0.15, text: "Soldiers are exhausted. Food and water supplies are becoming a concern."}
+  - {id: r41, scene: e06_flicker, at: 0.15, text: "Then the power suddenly flickers."}
+  - {id: r42, scene: e07_generators, at: 0.15, text: "The backup generators struggle to stay online."}
+  - {id: r43, scene: e08_dark, at: 0.15, text: "And the base goes dark."}
+  - {id: r44, scene: f01_passed, at: 0.80, text: "Twenty-four hours have passed."}
+  - {id: r45, scene: f02_slowed, at: 0.15, text: "The attack has finally slowed."}
+  - {id: r46, scene: f03_reinforce, at: 0.15, text: "Reinforcements approach the installation, but what they discover is unbelievable."}
+  - {id: r47, scene: f04_fence, at: 0.15, text: "The perimeter has collapsed. Vehicles are destroyed. Hangars are damaged."}
+  - {id: r48, scene: f07_survivors, at: 0.15, text: "The surviving soldiers are still trapped inside the command facility."}
+  - {id: r49, scene: f08_hunting, at: 0.15, text: "One million Velociraptors have turned a heavily defended American military installation into a prehistoric hunting ground."}
+  - {id: r50, scene: f10_surveillance, at: 0.15, text: "But as aerial surveillance begins, something even worse becomes clear."}
+  - {id: r51, scene: f11_staying, at: 0.15, text: "The creatures aren't staying."}
+  - {id: r52, scene: f12_spreading, at: 0.15, text: "They're spreading across the Nevada desert."}
+  - {id: r53, scene: f13_problem, at: 0.15, text: "The military has one final problem."}
+  - {id: r54, scene: f14_beginning, at: 0.15, text: "The attack wasn't the apocalypse."}
+  - {id: r55, scene: f14_beginning, at: 2.08, text: "It was just the beginning."}
+  - {id: r56, scene: f15_final, at: 0.40, text: "One million raptors. One military base. 24 hours to survive."}
